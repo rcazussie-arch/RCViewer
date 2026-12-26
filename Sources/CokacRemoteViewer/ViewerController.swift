@@ -43,18 +43,18 @@ final class ViewerController: NSObject, WKNavigationDelegate, WKUIDelegate, WKDo
         webView.allowsBackForwardNavigationGestures = false
         webView.allowsMagnification = false
         // Safari's Web Inspector can attach only when asked for:
-        //   defaults write com.cokacdir.cokacremote.viewer WebInspector -bool YES
+        //   defaults write io.github.rcazussie-arch.rcviewer WebInspector -bool YES
         if #available(macOS 13.3, *) {
             webView.isInspectable = UserDefaults.standard.bool(forKey: "WebInspector")
         }
 
-        window.title = "CokacRemote Viewer"
+        window.title = "RC Viewer"
         window.contentView = webView
         window.delegate = self
         window.isReleasedWhenClosed = false
         window.collectionBehavior.insert(.fullScreenPrimary)
         window.center()
-        _ = window.setFrameAutosaveName("CokacRemoteViewerWindow")
+        _ = window.setFrameAutosaveName("RCViewerWindow")
 
         fullscreenObservation = webView.observe(\.fullscreenState, options: [.new]) { [weak self] webView, _ in
             Log.write("element full screen state=\(webView.fullscreenState.rawValue) (0 none, 1 entering, 2 in, 3 exiting), window=\(webView.window?.className ?? "nil") key=\(webView.window?.isKeyWindow ?? false)")
@@ -122,7 +122,7 @@ final class ViewerController: NSObject, WKNavigationDelegate, WKUIDelegate, WKDo
         currentURL = url
         RecentHosts.add(url)
         KeyCapture.shared.setRemoteShowing(false)
-        window.title = "CokacRemote Viewer — " + (url.host ?? url.absoluteString)
+        window.title = "RC Viewer — " + (url.host ?? url.absoluteString)
         webView.load(URLRequest(url: url))
         window.makeFirstResponder(webView)
     }
@@ -184,7 +184,7 @@ final class ViewerController: NSObject, WKNavigationDelegate, WKUIDelegate, WKDo
 
     func promptConnect() {
         let alert = NSAlert()
-        alert.messageText = "CokacRemote 호스트에 연결"
+        alert.messageText = "RCTailRemote 또는 CokacRemote 호스트에 연결"
         alert.informativeText = "호스트 주소를 입력하세요.\n예: my-mac.your-tailnet.ts.net (포트를 생략하면 :7443)"
         let field = NSComboBox(frame: NSRect(x: 0, y: 0, width: 420, height: 26))
         field.addItems(withObjectValues: RecentHosts.list)
@@ -370,7 +370,7 @@ final class ViewerController: NSObject, WKNavigationDelegate, WKUIDelegate, WKDo
         guard !again else {
             // Twice in a row: ask instead of reloading in a loop.
             Log.write("web content process terminated again, not reloading")
-            showLoadError(NSError(domain: "CokacRemoteViewer", code: 1, userInfo: [
+            showLoadError(NSError(domain: "RCViewer", code: 1, userInfo: [
                 NSLocalizedDescriptionKey: "페이지를 표시하는 프로세스가 연달아 종료되었습니다.",
             ]))
             return

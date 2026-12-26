@@ -1,22 +1,38 @@
-# CokacRemote Viewer
+# RC Viewer
 
-A macOS app for connecting to a computer that runs a **CokacRemote** or **TailRemote** host.
+A macOS app for connecting to a computer that runs an **RCTailRemote**, **CokacRemote** or **TailRemote** host.
+
+> **원작자:** 이 앱은 Seungtae Kim(kstost) 님이 만든 [CokacRemote Viewer](https://github.com/kstost/cokactail-viewer)의 이름을 바꾼 버전입니다. 기능은 원작 그대로이며, 원작자가 만들거나 보증하는 배포판이 아닙니다.
+>
+> **Original author:** RC Viewer is a renamed version of [CokacRemote Viewer](https://github.com/kstost/cokactail-viewer) by Seungtae Kim (kstost). The features are the original author's work. This version is not made or endorsed by the original author. Please report problems with it [here](https://github.com/rcazussie-arch/RCViewer/issues), not to the original project.
+
+## What this version changes
+
+Modified by rcazussie-arch on 2026-12-26, starting from the original's commit [`2adb4be`](https://github.com/kstost/cokactail-viewer/commit/2adb4be01f42d0b1ad82ef227162d65c2c1d0409) (1.0.10, build 15):
+
+- The app, its menus and its file name say RC Viewer.
+- It has its own bundle identifier, settings and log folder, so it can be installed next to the original. Enter the host address and allow Accessibility once for this app.
+- The About window and this page name the original author.
+
+Key handling, video, clipboard and everything else are unchanged. The original commit history is kept in this repository.
 
 ## Why it exists
 
 Those hosts are normally used from a browser: you open the host's address in Chrome and the remote desktop appears in the tab. That works, but macOS keeps the system shortcuts for itself. Press `⌘Tab` and your own Mac switches apps. Press `⌘Q` and your browser quits. `⌘Space`, `⌘W`, `⌘H`, Mission Control and the screenshot shortcuts never reach the remote computer either, because the operating system acts on them before the browser sees them.
 
-CokacRemote Viewer closes that gap. It shows the host's own web viewer in a window of its own and, while the remote screen is in front, sends **every key to the host**, system shortcuts included. Your Mac reacts to none of them.
+RC Viewer closes that gap. It shows the host's own web viewer in a window of its own and, while the remote screen is in front, sends **every key to the host**, system shortcuts included. Your Mac reacts to none of them.
 
 Everything else is the host's web viewer as you know it from the browser: the same picture, sound, clipboard, file transfer and settings.
 
 ## Install
 
-A signed and notarized build is on the [Releases](https://github.com/kstost/cokactail-viewer/releases) page. Open the DMG and drag CokacRemote Viewer to Applications. It needs macOS 13 or later.
+Download the ZIP from the [Releases](https://github.com/rcazussie-arch/RCViewer/releases) page, unpack it and move RC Viewer to Applications. It needs macOS 13 or later on Apple silicon.
+
+The app is **not notarized by Apple**, so macOS blocks it the first time. Check the SHA-256 on the release page, try to open the app once, then choose **Open Anyway** in System Settings → Privacy & Security. If you prefer a notarized app, use the [original](https://github.com/kstost/cokactail-viewer/releases).
 
 ## Use
 
-1. On first launch the app asks for **Accessibility** permission. Turn on "CokacRemote Viewer" in System Settings → Privacy & Security → Accessibility. The app does not connect to a host until you do: without the permission every key would be handled by your Mac, as in a browser. It carries on by itself as soon as the permission is on.
+1. On first launch the app asks for **Accessibility** permission. Turn on "RC Viewer" in System Settings → Privacy & Security → Accessibility. The app does not connect to a host until you do: without the permission every key would be handled by your Mac, as in a browser. It carries on by itself as soon as the permission is on.
 2. Enter the host's address, for example `my-mac.your-tailnet.ts.net` (`https://` and `:7443` can be left out). The last host you connected to is opened automatically next time.
 3. If the host asks for a password or an access token, type it. A CokacRemote host asks for its remote password again whenever the app is restarted or the page is reloaded.
 
@@ -63,7 +79,7 @@ If the picture looks frozen while the counters look normal, choose **보기 → 
 
 ### Diagnostic log
 
-The app writes to `~/.cokacremoteclient/log.txt` in UTC. The file is appended to across launches; past 5 MiB the existing content is kept as `log.previous.txt` in the same folder. Read the lines from just before a problem to just after recovery together.
+The app writes to `~/.rcviewer/log.txt` in UTC. The file is appended to across launches; past 5 MiB the existing content is kept as `log.previous.txt` in the same folder. Read the lines from just before a problem to just after recovery together.
 
 | Entry | Meaning |
 |---|---|
@@ -98,11 +114,11 @@ The video diagnostics record only whether there was recent input, never which ke
 
 ## Build from source
 
-Requires Swift 5.10 or later and a `Developer ID Application` certificate.
+Requires Swift 5.10 or later. Use your own `Developer ID Application` certificate, or `SIGN_IDENTITY=-` for an ad-hoc signature.
 
 ```sh
 SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" ./build.sh
-open "/Applications/CokacRemote Viewer.app"
+open "/Applications/RC Viewer.app"
 ```
 
 | File | Role |
@@ -117,7 +133,7 @@ open "/Applications/CokacRemote Viewer.app"
 
 To test the video state decisions and recovery, run `node --test Tests/StreamMonitor.test.mjs` in the project root. To test the key rules, run `swift test` on a Mac.
 
-Safari's Web Inspector can attach to the page only after `defaults write com.cokacdir.cokacremote.viewer WebInspector -bool YES` and a restart of the app.
+Safari's Web Inspector can attach to the page only after `defaults write io.github.rcazussie-arch.rcviewer WebInspector -bool YES` and a restart of the app.
 
 ### WebKit playout-delay regression test
 
@@ -135,7 +151,7 @@ Raise the version in `Packaging/Info.plist`, commit, and run `scripts/make-dmg.s
 
 ## Disclaimer
 
-CokacRemote Viewer is provided free of charge, "AS IS", without warranty of any kind, either express or implied. The software may contain bugs, errors, security vulnerabilities, or other defects and is not guaranteed to operate correctly, reliably, or securely under all circumstances.
+RC Viewer is provided free of charge, "AS IS", without warranty of any kind, either express or implied. The software may contain bugs, errors, security vulnerabilities, or other defects and is not guaranteed to operate correctly, reliably, or securely under all circumstances.
 
 **Use this software entirely at your own risk.**
 
@@ -145,4 +161,7 @@ Users are responsible for maintaining appropriate backups, implementing adequate
 
 ## License
 
-CokacRemote Viewer is released under the [GNU Affero General Public License v3.0](LICENSE). The source code is at <https://github.com/kstost/cokactail-viewer>.
+RC Viewer is released under the [GNU Affero General Public License v3.0](LICENSE), the same license as the original.
+
+- Original: [CokacRemote Viewer](https://github.com/kstost/cokactail-viewer) by Seungtae Kim (kstost)
+- This version: <https://github.com/rcazussie-arch/RCViewer>

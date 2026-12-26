@@ -75,7 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         alert.messageText = "손쉬운 사용 권한이 필요합니다"
         alert.informativeText = "이 앱은 모든 키를 원격 컴퓨터로 보내기 위해 손쉬운 사용 권한을 사용합니다. "
             + "권한이 없으면 호스트에 연결하지 않습니다.\n\n"
-            + "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 “CokacRemote Viewer”를 켜면 자동으로 계속됩니다."
+            + "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 “RC Viewer”를 켜면 자동으로 계속됩니다."
         alert.addButton(withTitle: "시스템 설정 열기")
         alert.addButton(withTitle: "종료")
         permissionAlert = alert
@@ -203,8 +203,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func buildMenu() {
         let mainMenu = NSMenu()
 
-        let appMenu = NSMenu(title: "CokacRemote Viewer")
-        appMenu.addItem(withTitle: "CokacRemote Viewer 정보",
+        let appMenu = NSMenu(title: "RC Viewer")
+        appMenu.addItem(withTitle: "RC Viewer 정보",
                         action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
         let chordInfo = NSMenuItem(title: "Mac으로 돌아가기: \(KeyCapture.releaseChordLabel)", action: nil, keyEquivalent: "")
@@ -216,9 +216,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appMenu.addItem(accessibility)
         accessibilityItem = accessibility
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "CokacRemote Viewer 가리기", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "RC Viewer 가리기", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "CokacRemote Viewer 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "RC Viewer 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         addSubmenu(appMenu, to: mainMenu)
 
         let connectionMenu = NSMenu(title: "연결")

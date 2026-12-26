@@ -5,8 +5,8 @@ import Foundation
 /// Lines go to the file only (mode 0600), not to the system log other processes can read.
 enum Log {
     static let url = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent(".cokacremoteclient/log.txt")
-    private static let queue = DispatchQueue(label: "com.cokacdir.cokacremote.viewer.log", qos: .utility)
+        .appendingPathComponent(".rcviewer/log.txt")
+    private static let queue = DispatchQueue(label: "io.github.rcazussie-arch.rcviewer.log", qos: .utility)
     private static var file: FileHandle?
     private static var size: UInt64 = 0
     private static let limit: UInt64 = 5 * 1024 * 1024
@@ -31,7 +31,7 @@ enum Log {
     }
 
     static func start() {
-        write("---- CokacRemote Viewer launch ----")
+        write("---- RC Viewer launch ----")
     }
 
     static func write(_ message: String) {
@@ -54,7 +54,7 @@ enum Log {
                 size += UInt64(data.count)
             } catch {
                 file = nil
-                NSLog("CokacRemoteViewer log error: %@", error.localizedDescription)
+                NSLog("RCViewer log error: %@", error.localizedDescription)
             }
         }
     }
